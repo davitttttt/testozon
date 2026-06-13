@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnlyFacts — онлифактс</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Экран: главная -->
+    <section id="home" class="screen">
+      <h1 class="logo">Only<span>Facts</span></h1>
+      <p class="tagline">Создай БАМБАС комнату, собери факты участников и покажи их всем сразу.</p>
+      <button id="createBtn" class="btn btn-primary big">Создать БАМБАС комнату</button>
+    </section>
+
+    <!-- Экран: комната -->
+    <section id="room" class="screen hidden">
+      <h1 class="logo small">Only<span>Facts</span></h1>
+
+      <div class="share">
+        <span class="label">Ссылка на комнату:</span>
+        <div class="share-row">
+          <input id="shareLink" type="text" readonly />
+          <button id="copyBtn" class="btn">Копировать</button>
+        </div>
+      </div>
+
+      <div id="timer" class="timer">--:--</div>
+      <div id="status" class="status"></div>
+
+      <!-- Форма ввода факта (до показа) -->
+      <div id="writeArea" class="write-area">
+        <input id="nameInput" class="input" type="text" maxlength="40" placeholder="Твоё имя (необязательно)" />
+        <textarea id="factInput" class="input" maxlength="500" rows="3" placeholder="Напиши свой факт..."></textarea>
+        <button id="submitBtn" class="btn btn-primary">Написать свой факт</button>
+        <p id="myFactNote" class="note hidden"></p>
+      </div>
+
+      <!-- Результаты (после показа) -->
+      <div id="resultsArea" class="results hidden">
+        <h2>Факты участников</h2>
+        <ul id="factsList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

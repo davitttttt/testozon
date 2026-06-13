@@ -1,0 +1,14 @@
+# Деплой OnlyFacts на Render одним кликом.
+# 1. Зайди на https://render.com, войди через GitHub.
+# 2. New + -> Blueprint -> выбери этот репозиторий (ветку claude/app-creation-wa992g).
+# 3. Render прочитает этот файл и поднимет публичный https-URL автоматически.
+services:
+  - type: web
+    name: onlyfacts
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
